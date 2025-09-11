@@ -9,14 +9,15 @@ def login_view(request):
         return redirect('employee_list')
     # handle form login submission
     if request.method == "POST":
-        name = request.POST('username')
-        password = request.POST('password')
+        name = request.POST.get('username')
+        password = request.POST.get('password')
     
         user = authenticate(request, username=name, password=password)
-        if user is None:
+        if user is not None:
             login(request, user)
             messages.success(request, f'Welcome Back, {user.name}!')
-            return redirect('employee_list')
+            next_url= request.GET.get('next') or request.POST.get('next') or 'employee_list'
+            return redirect(next_url)
         else:
             messages.error(request, 'Invalid username or password')
             return redirect('login')

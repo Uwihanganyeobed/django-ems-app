@@ -10,8 +10,8 @@
     <h1> Employee List</h1>
 
     <p>Welcome, {{user.username}}- ({{user.role}})</p>
-    <a href="{% url 'logout%}">Logout</a>
-    <a href="{% url 'create'%}">Add Employee</a>
+    <a href="{% url 'logout'%}">Logout</a>
+    <a href="{% url 'employee_create'%}">Add Employee</a>
 
     {% if messages %}
         {% for message in messages %}
@@ -42,10 +42,10 @@
                 <td>{{emp.department.name}}</td>
                 <td>{{emp.position}}</td>
                 <td>{{emp.salary}}</td>
-                <td>{{emp.created_at|date: "M d, Y"}}</td>
+                <td>{{emp.created_at}}</td>
                 <td>
-                    <a href="{% url 'edit' emp.id %}">Edit</a> |
-                    <a href="{% url 'delete' emp.id %}"
+                    <a href="{% url 'employee_edit' emp.id %}">Edit</a> |
+                    <a href="{% url 'employee_delete' emp.id %}"
                      onclick="return confirm('Are you sure you want to delete this employee?');
                     ">Delete</a>
                 </td>
@@ -54,7 +54,7 @@
         </tbody>
     </table>
     {% else %}
-        <p>No employees found.<a href="{% url 'create'%}">Add one here</a> </p>
+        <p>No employees found.<a href="{% url 'employee_create'%}">Add one here</a> </p>
     {% endif %}
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>

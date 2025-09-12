@@ -42,7 +42,7 @@ def employee_list(request):
     return render(request, 'ems/employee_list.html', context)
 
 @login_required
-def emnployee_create(request):
+def employee_create(request):
     if request.method == "POST":
         try:
             # get selected department
@@ -92,7 +92,7 @@ def employee_edit(request, pk):
     # if GET request or form submission failed
     departments = Department.objects.all()
     context={
-        'employees': employee,
+        'employee': employee,
         'departments': departments,
     }
     return render(request, 'ems/edit.html', context)
